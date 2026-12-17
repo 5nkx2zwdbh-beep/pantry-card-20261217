@@ -20,9 +20,19 @@ Method:
 Pro tip: garlic goes bitter fast - pull the pan off the heat while it is still blond, it keeps cooking in the oil."""
 
 
+def check_card(text):
+    # Brief bounds: 600-950 characters, ingredients, method, pro tip.
+    assert 600 <= len(text) <= 950, len(text)
+    assert "Ingredients:" in text
+    assert "Method:" in text
+    assert "Pro tip:" in text
+    assert "85 g" in text  # noodle weight, exact ratio
+    assert "60 g cooking water" in text
+    return text
+
+
 def main():
-    assert 600 <= len(TEXT) <= 950, len(TEXT)
-    assert "Pro tip:" in TEXT
+    check_card(TEXT)
     out = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     out.mkdir(parents=True, exist_ok=True)
     (out / "entry.txt").write_text(TEXT + "\n", encoding="utf-8")
